@@ -1,0 +1,6 @@
+---
+- name: Install package using custom role
+  hosts: all
+  become: yes
+  roles:
+    - package-role

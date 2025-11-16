@@ -1,0 +1,29 @@
+---
+- name: Final demonstration of lab requirements
+  hosts: all
+  gather_facts: yes
+  vars:
+    package_name: "htop"
+  
+  tasks:
+    - name: Show used variables
+      debug:
+        msg: |
+          OS Family: {{ ansible_os_family }}
+          Package to install: {{ package_name }}
+          Using extra vars: {{ package_name_from_cli | default('Not provided') }}
+
+    - name: Install package on Debian (apt)
+      debug:
+        msg: "Would install {{ package_name_from_cli | default(package_name) }} using apt"
+      when: ansible_os_family == "Debian"
+
+    - name: Install package on RedHat (yum)
+      debug:
+        msg: "Would install {{ package_name_from_cli | default(package_name) }} using yum"
+      when: ansible_os_family == "RedHat"
+
+    - name: Install package on macOS (Homebrew)
+      debug:
+        msg: "Would install {{ package_name_from_cli | default(package_name) }} using Homebrew"
+      when: ansible_os_family == "Darwin"

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>DevOps Lab Frontend</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>DevOps Lab Frontend</h1>
+
+      <!-- Форма вводу -->
+      <div class="form-block">
+        <label
+          >Введіть значення:
+          <input
+            id="inputValue"
+            type="text"
+            placeholder="Введіть будь-яке число або рядок"
+          /> </label
+        ><br />
+
+        <label
+          >Режим:
+          <select id="mode">
+            <option value="normal">Normal</option>
+            <option value="heavy">Heavy</option>
+            <option value="leak">Leak</option>
+            <option value="crash">Crash</option>
+          </select> </label
+        ><br />
+
+        <label
+          >Тривалість (сек) лише для режиму Leak:
+          <input id="duration" type="number" value="0" min="0" /> </label
+        ><br />
+
+        <button id="sendBtn">Надіслати</button>
+      </div>
+
+      <div class="result" id="result"></div>
+
+      <!-- Меню про режими -->
+      <div class="modes-info">
+        <h2>Про режими:</h2>
+        <button class="info-btn" data-mode="normal">Normal</button>
+        <button class="info-btn" data-mode="heavy">Heavy</button>
+        <button class="info-btn" data-mode="leak">Leak</button>
+        <button class="info-btn" data-mode="crash">Crash</button>
+
+        <div id="modeDescription" class="popup"></div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

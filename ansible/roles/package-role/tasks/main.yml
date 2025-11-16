@@ -1,0 +1,21 @@
+---
+- name: Install package on Debian systems
+  apt:
+    name: "{{ package_name }}"
+    state: present
+  when: ansible_os_family == "Debian"
+  become: yes
+
+- name: Install package on RedHat systems
+  yum:
+    name: "{{ package_name }}"
+    state: present
+  when: ansible_os_family == "RedHat"
+  become: yes
+
+- name: Install package on macOS using Homebrew
+  homebrew:
+    name: "{{ package_name }}"
+    state: present
+  when: ansible_os_family == "Darwin"
+  become: no

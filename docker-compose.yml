@@ -1,0 +1,19 @@
+services:
+  backend:
+    build: ./backend
+    container_name: devops-backend
+    ports:
+      - "5050:5050"
+    environment:
+      - PORT=5050
+      - FLASK_DEBUG=0
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: devops-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

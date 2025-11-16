@@ -1,0 +1,142 @@
+/* Загальні стилі */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to bottom right, #e0f7fa, #80deea);
+  color: #000;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* Кнопка нічного режиму */
+.night-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: #00acc1;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.night-btn:hover {
+  background-color: #007c91;
+}
+
+/* Форма */
+.form-block {
+  padding: 20px;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+input,
+select,
+button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+button {
+  cursor: pointer;
+  background-color: #00acc1;
+  color: #fff;
+  border: none;
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background-color: #007c91;
+}
+
+/* Відстань між формою та блоком режимів */
+.modes-info {
+  padding: 20px;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* Попап з інформацією про режими */
+.popup {
+  margin-top: 10px;
+  padding: 15px;
+  border-radius: 10px;
+  background-color: #e0f7fa;
+  border: 1px solid #00acc1;
+  display: none;
+  white-space: pre-wrap;
+  font-size: 15px;
+  line-height: 1.5;
+  transition: opacity 0.3s ease, background 0.5s ease, color 0.5s ease;
+  opacity: 0;
+}
+
+/* Вікно результату */
+.result {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 10px;
+  border: 1px solid #00acc1;
+  display: none; /* приховане до першого запиту */
+  font-family: monospace;
+  white-space: pre-wrap;
+  line-height: 1.4;
+  opacity: 0;
+  transition: opacity 0.5s ease, background 0.5s ease, color 0.5s ease;
+}
+
+/* Нічний режим */
+body.night-mode {
+  background: linear-gradient(to bottom right, #1b263b, #0b132b);
+  color: #e0e0e0;
+}
+
+body.night-mode .form-block,
+body.night-mode .modes-info,
+body.night-mode .result,
+body.night-mode .popup {
+  background-color: rgba(20, 30, 50, 0.9);
+  color: #e0e0e0;
+  border-color: #5eb8d0;
+}
+
+body.night-mode button {
+  background-color: #5eb8d0;
+  color: #000;
+}
+
+body.night-mode button:hover {
+  background-color: #3a9fbf;
+}
